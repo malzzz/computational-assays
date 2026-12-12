@@ -1,0 +1,86 @@
+{
+  "n_items": 240,
+  "n_checks": 1440,
+  "n_failures": 0,
+  "failures": [],
+  "javascript_skipped": 0,
+  "pair_problems": [],
+  "balance": {
+    "answers": {
+      "int:0": 18,
+      "int:1": 27,
+      "int:2": 26,
+      "int:3": 22,
+      "int:4": 20,
+      "int:5": 26,
+      "int:6": 27,
+      "int:7": 23,
+      "int:8": 29,
+      "int:9": 22
+    },
+    "answers_by_role": {
+      "a": {
+        "int:8": 12,
+        "int:6": 12,
+        "int:9": 12,
+        "int:5": 12,
+        "int:4": 12,
+        "int:1": 12,
+        "int:3": 12,
+        "int:0": 12,
+        "int:2": 12,
+        "int:7": 12
+      },
+      "b": {
+        "int:7": 11,
+        "int:8": 17,
+        "int:6": 15,
+        "int:0": 6,
+        "int:9": 10,
+        "int:1": 15,
+        "int:4": 8,
+        "int:3": 10,
+        "int:5": 14,
+        "int:2": 14
+      }
+    },
+    "cells_by_level": {
+      "0": {
+        "{\"answer_a\":8}": 4,
+        "{\"answer_a\":6}": 4,
+        "{\"answer_a\":9}": 4,
+        "{\"answer_a\":5}": 4,
+        "{\"answer_a\":4}": 4,
+        "{\"answer_a\":1}": 4,
+        "{\"answer_a\":3}": 4,
+        "{\"answer_a\":0}": 4,
+        "{\"answer_a\":2}": 4,
+        "{\"answer_a\":7}": 4
+      },
+      "1": {
+        "{\"answer_a\":1}": 4,
+        "{\"answer_a\":0}": 4,
+        "{\"answer_a\":9}": 4,
+        "{\"answer_a\":7}": 4,
+        "{\"answer_a\":3}": 4,
+        "{\"answer_a\":2}": 4,
+        "{\"answer_a\":5}": 4,
+        "{\"answer_a\":4}": 4,
+        "{\"answer_a\":6}": 4,
+        "{\"answer_a\":8}": 4
+      },
+      "2": {
+        "{\"answer_a\":1}": 4,
+        "{\"answer_a\":7}": 4,
+        "{\"answer_a\":4}": 4,
+        "{\"answer_a\":3}": 4,
+        "{\"answer_a\":0}": 4,
+        "{\"answer_a\":8}": 4,
+        "{\"answer_a\":2}": 4,
+        "{\"answer_a\":9}": 4,
+        "{\"answer_a\":5}": 4,
+        "{\"answer_a\":6}": 4
+      }
+    }
+  }
+}

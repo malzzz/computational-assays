@@ -1,0 +1,122 @@
+{
+  "balance": {
+    "answers": {
+      "bool:False": 240,
+      "bool:True": 240
+    },
+    "answers_by_role": {
+      "a": {
+        "bool:False": 120,
+        "bool:True": 120
+      },
+      "b": {
+        "bool:False": 120,
+        "bool:True": 120
+      }
+    },
+    "cells_by_level": {
+      "0": {
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12
+      },
+      "1": {
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12
+      },
+      "2": {
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12
+      },
+      "3": {
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12
+      },
+      "4": {
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12
+      }
+    }
+  },
+  "created_utc": "2026-12-12T00:36:36.112478+00:00",
+  "family": "list_state",
+  "grid": [
+    {
+      "axis": "binding",
+      "n_other_ops": 0,
+      "n_post_ops": 0,
+      "n_pre_ops": 0,
+      "query": "member"
+    },
+    {
+      "axis": "binding",
+      "n_other_ops": 1,
+      "n_post_ops": 1,
+      "n_pre_ops": 1,
+      "query": "member"
+    },
+    {
+      "axis": "binding",
+      "n_other_ops": 2,
+      "n_post_ops": 2,
+      "n_pre_ops": 2,
+      "query": "member"
+    },
+    {
+      "axis": "binding",
+      "n_other_ops": 4,
+      "n_post_ops": 3,
+      "n_pre_ops": 3,
+      "query": "member"
+    },
+    {
+      "axis": "binding",
+      "n_other_ops": 6,
+      "n_post_ops": 4,
+      "n_pre_ops": 4,
+      "query": "member"
+    }
+  ],
+  "items_file": "list_state-curve-dev.items.jsonl",
+  "items_sha256": "bab1cbc595b8b216455982ebbaea1f102f92c025f4cb0dbacc75afdf060f2873",
+  "n_items": 480,
+  "pairs_per_level": 48,
+  "panel": "list_state-curve-dev",
+  "root_seed": "ce0d44b15155a39a271a701fad2301e13ad5ed8e8c8b04e90d65d3b19d9f747f",
+  "salt": "642c86523e16a19a8e6e416402c750db",
+  "schema": "compassays.panel/1",
+  "source_sha256": {
+    "compassays/__init__.py": "7e1b007b218418fea4865b74645fbda5a9c336e4ea5fe50ba1c111effad95ecc",
+    "compassays/channels.py": "1edf95e1d19f741f92d7ce37f595cad80a52b87a20d86dbd447164fe75cdec60",
+    "compassays/cli.py": "2ac17472c6545ba763f357f9fd9874e65631fdc8643d5f8e249523e3b8794456",
+    "compassays/families/__init__.py": "884995258cf2917605927fc5dfd1a778f09e973a95516b96d6c42d546c7c7b62",
+    "compassays/families/bracket_closure.py": "b15f6f1e99b3ad43c327680f994ba1cd4a8069f35720fb34010fb8ca13d97acd",
+    "compassays/families/induction.py": "2ad4b158813146d83ab238b524b553423b8c150d91e1e29a57f4c97860a0f627",
+    "compassays/families/kv_lookup.py": "09595616a8a1d88ea477da38ca0cab2c848e562734ccf13f49beee4b18972649",
+    "compassays/families/list_state.py": "5f5ff9b72de59763a3a2ec201d638d48deb01327b57216ee250097b7ad6ef6df",
+    "compassays/families/variable_tracing.py": "2738cdf2ce658297b27bacc783762423d4d510f7ff068c47ce655759f154f6e6",
+    "compassays/item.py": "81e742aee73c4a91d936f891ad2149e45c18070de40bd2efbe17f1e7cb7ba31a",
+    "compassays/measures.py": "08d7e8b0cbc6b56d64cf5a788b888d8cd6034badc3cc6f3582a4ed0a97957448",
+    "compassays/oracle_exec.py": "4b344eadc283babe5c423206ef7a4880a7111f00021c9632a534f5a342dd9faa",
+    "compassays/panel.py": "b370fc85e81ab26d42a672384a4dd3e757cd5f93578f7af857f2b25e544fe63e",
+    "compassays/presets.py": "a6f66154de5e30683e1b622a81c31037e332b807869f38fcbefd515b83141c3a",
+    "compassays/qsa.py": "a941a0bb876a4745a6c02d8d776c96e3692ce88a3f41f0a6150c2f1801c249b7",
+    "compassays/qualify.py": "1c3474efd5f489909679e6af50addea72ce905f7ad219bd3f53f9b0704f05d3c",
+    "compassays/render.py": "c8194d78950cdf42fc61d39ae1d418cfee777628fdad9cb6eef1fa181f23d966",
+    "compassays/rng.py": "30b850ca5ecf4e4e8cfb0abbad13c4474f046f76abef964b5f082c08c9d85496",
+    "compassays/scoring.py": "3efb4cce3e8a7832b18c047face38dec7c0bbda4be539b8c2fa2d8f82c00e3b9",
+    "compassays/templates.py": "3174dff5a0c61f5d1b9a570eddb2da3443d33b3006d04adb4720ee0688c8c310",
+    "compassays/tokenization.py": "585fcd71166adede2e06fba9efb164240f628e6d0d44d2c7926a0f88d8d11df8",
+    "compassays/variants.py": "3231c299bde5495dc76f6765922bc6836476bdcd262a948ba4a3ec1b96a1e5a5"
+  },
+  "split": "dev"
+}

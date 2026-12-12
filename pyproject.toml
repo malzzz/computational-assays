@@ -1,0 +1,33 @@
+[project]
+name = "computational-assays"
+version = "0.1.0"
+description = "Backend-independent generators, exact oracles and tokenizer qualification for short deterministic computational assays"
+requires-python = ">=3.12"
+# The assay core (generation, oracles, rendering, channels, QSA geometry, scoring) is pure Python.
+dependencies = []
+
+[project.optional-dependencies]
+# HF fast tokenizer adapter for tokenizer qualification.
+hf = ["tokenizers>=0.20"]
+
+[project.scripts]
+compassays = "compassays.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "tokenizers>=0.20"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/compassays"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "tokenizer: needs the Qwen4 HF tokenizer.json on this machine",
+    "native: needs the pinned native llama.cpp vocab-only tokenizer",
+    "node: needs a node executable for the JavaScript executable oracle",
+]

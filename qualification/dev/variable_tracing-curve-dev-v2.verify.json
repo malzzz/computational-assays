@@ -1,0 +1,110 @@
+{
+  "n_items": 400,
+  "n_checks": 2400,
+  "n_failures": 0,
+  "failures": [],
+  "javascript_skipped": 0,
+  "pair_problems": [],
+  "balance": {
+    "answers": {
+      "int:0": 41,
+      "int:1": 39,
+      "int:2": 36,
+      "int:3": 44,
+      "int:4": 39,
+      "int:5": 40,
+      "int:6": 44,
+      "int:7": 38,
+      "int:8": 44,
+      "int:9": 35
+    },
+    "answers_by_role": {
+      "a": {
+        "int:6": 20,
+        "int:9": 20,
+        "int:0": 20,
+        "int:3": 20,
+        "int:8": 20,
+        "int:7": 20,
+        "int:2": 20,
+        "int:4": 20,
+        "int:5": 20,
+        "int:1": 20
+      },
+      "b": {
+        "int:8": 24,
+        "int:3": 24,
+        "int:4": 19,
+        "int:1": 19,
+        "int:6": 24,
+        "int:5": 20,
+        "int:2": 16,
+        "int:0": 21,
+        "int:9": 15,
+        "int:7": 18
+      }
+    },
+    "cells_by_level": {
+      "0": {
+        "{\"answer_a\":6}": 4,
+        "{\"answer_a\":9}": 4,
+        "{\"answer_a\":0}": 4,
+        "{\"answer_a\":3}": 4,
+        "{\"answer_a\":8}": 4,
+        "{\"answer_a\":7}": 4,
+        "{\"answer_a\":2}": 4,
+        "{\"answer_a\":4}": 4,
+        "{\"answer_a\":5}": 4,
+        "{\"answer_a\":1}": 4
+      },
+      "1": {
+        "{\"answer_a\":5}": 4,
+        "{\"answer_a\":2}": 4,
+        "{\"answer_a\":8}": 4,
+        "{\"answer_a\":1}": 4,
+        "{\"answer_a\":3}": 4,
+        "{\"answer_a\":9}": 4,
+        "{\"answer_a\":7}": 4,
+        "{\"answer_a\":4}": 4,
+        "{\"answer_a\":6}": 4,
+        "{\"answer_a\":0}": 4
+      },
+      "2": {
+        "{\"answer_a\":2}": 4,
+        "{\"answer_a\":8}": 4,
+        "{\"answer_a\":6}": 4,
+        "{\"answer_a\":4}": 4,
+        "{\"answer_a\":3}": 4,
+        "{\"answer_a\":1}": 4,
+        "{\"answer_a\":0}": 4,
+        "{\"answer_a\":9}": 4,
+        "{\"answer_a\":7}": 4,
+        "{\"answer_a\":5}": 4
+      },
+      "3": {
+        "{\"answer_a\":1}": 4,
+        "{\"answer_a\":2}": 4,
+        "{\"answer_a\":5}": 4,
+        "{\"answer_a\":6}": 4,
+        "{\"answer_a\":3}": 4,
+        "{\"answer_a\":9}": 4,
+        "{\"answer_a\":4}": 4,
+        "{\"answer_a\":7}": 4,
+        "{\"answer_a\":0}": 4,
+        "{\"answer_a\":8}": 4
+      },
+      "4": {
+        "{\"answer_a\":5}": 4,
+        "{\"answer_a\":9}": 4,
+        "{\"answer_a\":2}": 4,
+        "{\"answer_a\":4}": 4,
+        "{\"answer_a\":7}": 4,
+        "{\"answer_a\":3}": 4,
+        "{\"answer_a\":8}": 4,
+        "{\"answer_a\":1}": 4,
+        "{\"answer_a\":0}": 4,
+        "{\"answer_a\":6}": 4
+      }
+    }
+  }
+}

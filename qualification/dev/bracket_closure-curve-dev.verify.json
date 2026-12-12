@@ -1,0 +1,49 @@
+{
+  "n_items": 240,
+  "n_checks": 1680,
+  "n_failures": 0,
+  "failures": [],
+  "javascript_skipped": 0,
+  "pair_problems": [],
+  "balance": {
+    "answers": {
+      "str:)": 90,
+      "str:]": 90,
+      "str:}": 60
+    },
+    "answers_by_role": {
+      "a": {
+        "str:)": 46,
+        "str:}": 32,
+        "str:]": 42
+      },
+      "b": {
+        "str:}": 28,
+        "str:]": 48,
+        "str:)": 44
+      }
+    },
+    "cells_by_level": {
+      "0": {
+        "{\"flip\":false}": 12,
+        "{\"flip\":true}": 12
+      },
+      "1": {
+        "{\"flip\":false}": 12,
+        "{\"flip\":true}": 12
+      },
+      "2": {
+        "{\"flip\":true}": 12,
+        "{\"flip\":false}": 12
+      },
+      "3": {
+        "{\"flip\":true}": 12,
+        "{\"flip\":false}": 12
+      },
+      "4": {
+        "{\"flip\":true}": 12,
+        "{\"flip\":false}": 12
+      }
+    }
+  }
+}

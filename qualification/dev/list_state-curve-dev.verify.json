@@ -1,0 +1,56 @@
+{
+  "n_items": 480,
+  "n_checks": 2880,
+  "n_failures": 0,
+  "failures": [],
+  "javascript_skipped": 0,
+  "pair_problems": [],
+  "balance": {
+    "answers": {
+      "bool:False": 240,
+      "bool:True": 240
+    },
+    "answers_by_role": {
+      "a": {
+        "bool:False": 120,
+        "bool:True": 120
+      },
+      "b": {
+        "bool:True": 120,
+        "bool:False": 120
+      }
+    },
+    "cells_by_level": {
+      "0": {
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12
+      },
+      "1": {
+        "{\"critical\":\"remove\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"append\",\"flip\":false}": 12
+      },
+      "2": {
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12
+      },
+      "3": {
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12,
+        "{\"critical\":\"append\",\"flip\":false}": 12
+      },
+      "4": {
+        "{\"critical\":\"remove\",\"flip\":true}": 12,
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12
+      }
+    }
+  }
+}

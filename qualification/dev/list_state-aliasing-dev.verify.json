@@ -1,0 +1,80 @@
+{
+  "n_items": 576,
+  "n_checks": 3456,
+  "n_failures": 0,
+  "failures": [],
+  "javascript_skipped": 0,
+  "pair_problems": [],
+  "balance": {
+    "answers": {
+      "bool:False": 192,
+      "bool:True": 192,
+      "int:1": 17,
+      "int:2": 17,
+      "int:3": 52,
+      "int:4": 52,
+      "int:5": 27,
+      "int:6": 27
+    },
+    "answers_by_role": {
+      "a": {
+        "bool:False": 96,
+        "bool:True": 96,
+        "int:5": 12,
+        "int:4": 22,
+        "int:3": 30,
+        "int:6": 15,
+        "int:2": 11,
+        "int:1": 6
+      },
+      "b": {
+        "bool:True": 96,
+        "bool:False": 96,
+        "int:6": 12,
+        "int:3": 22,
+        "int:4": 30,
+        "int:5": 15,
+        "int:1": 11,
+        "int:2": 6
+      }
+    },
+    "cells_by_level": {
+      "0": {
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12,
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12
+      },
+      "1": {
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12
+      },
+      "2": {
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":false}": 12
+      },
+      "3": {
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12,
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12
+      },
+      "4": {
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12
+      },
+      "5": {
+        "{\"critical\":\"remove\",\"flip\":false}": 12,
+        "{\"critical\":\"remove\",\"flip\":true}": 12,
+        "{\"critical\":\"append\",\"flip\":false}": 12,
+        "{\"critical\":\"append\",\"flip\":true}": 12
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+runs/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runs_*.log
+native/build/
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# built locally by native/build.sh (binary + its machine-specific provenance)
+native/batch_tokenize
+native/provenance.json

@@ -1,0 +1,201 @@
+{
+  "panel": "panels/dev/variable_tracing-reassignment-dev-v2.items.jsonl",
+  "tokenizers": [
+    {
+      "name": "native:Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+      "fingerprint": "8b62a90c5880a0fe22370d016d59f0a7a3c7ac0611900ce078372490eb463444"
+    },
+    {
+      "name": "hf:/data/qwen4-reference/stock/tokenizer-compat/tokenizer.json",
+      "fingerprint": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+    }
+  ],
+  "tokenizer_agreement": {
+    "agree": 1680,
+    "disagree": 0
+  },
+  "conditions": {
+    "python|comment|raw|native:Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 51,
+      "n_prompt_max": 70
+    },
+    "python|comment|raw|hf:/data/qwen4-reference/stock/tokenizer-compat/tokenizer.json": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 51,
+      "n_prompt_max": 70
+    },
+    "python|doctest|raw|native:Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 57,
+      "n_prompt_max": 76
+    },
+    "python|doctest|raw|hf:/data/qwen4-reference/stock/tokenizer-compat/tokenizer.json": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 57,
+      "n_prompt_max": 76
+    },
+    "python|chat|chat_nothink|native:Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 97,
+      "n_prompt_max": 115
+    },
+    "python|chat|chat_nothink|hf:/data/qwen4-reference/stock/tokenizer-compat/tokenizer.json": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 97,
+      "n_prompt_max": 115
+    },
+    "python|chat|chat_cue_historical|native:Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 88,
+      "n_prompt_max": 106
+    },
+    "python|chat|chat_cue_historical|hf:/data/qwen4-reference/stock/tokenizer-compat/tokenizer.json": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 88,
+      "n_prompt_max": 106
+    },
+    "javascript|comment|raw|native:Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 65,
+      "n_prompt_max": 87
+    },
+    "javascript|comment|raw|hf:/data/qwen4-reference/stock/tokenizer-compat/tokenizer.json": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 65,
+      "n_prompt_max": 87
+    },
+    "javascript|chat|chat_nothink|native:Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 111,
+      "n_prompt_max": 134
+    },
+    "javascript|chat|chat_nothink|hf:/data/qwen4-reference/stock/tokenizer-compat/tokenizer.json": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 111,
+      "n_prompt_max": 134
+    },
+    "javascript|chat|chat_cue_historical|native:Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 102,
+      "n_prompt_max": 125
+    },
+    "javascript|chat|chat_cue_historical|hf:/data/qwen4-reference/stock/tokenizer-compat/tokenizer.json": {
+      "n": 240,
+      "slot_qualified": 240,
+      "slot_class": {
+        "single_token": 240
+      },
+      "issues": {},
+      "regime": {
+        "identity": 240
+      },
+      "n_prompt_min": 102,
+      "n_prompt_max": 125
+    }
+  }
+}
