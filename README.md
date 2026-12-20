@@ -1,101 +1,136 @@
-# computational-assays
+# Computational Assays
 
-These are short, deterministic computational assays for language models: one
-decision at one position, scored from native log-probabilities. The package
-generates them, checks them against exact oracles, and qualifies them for a
-given tokenizer. It is independent of Vivisection and MRI, and the assay
-definitions are independent of any inference backend. Qwen4 is the first
-target. Two pieces are model-specific:
+Short, deterministic computational assays for language models: one decision at one answer position, scored from native log-probabilities rather than sampled text. The package generates controlled task panels, checks them with exact oracles, qualifies answer slots for a tokenizer, plans backend reads, and scores the resulting measurements.
 
-- a tokenizer, for which `tokenization.Tokenizer` is the whole interface;
-- the chat channels in `channels.py`.
+**Current status: CPU instrument qualification only. No model inference has been run**, so this release contains no accuracy, calibration, or model-comparison results. Qwen4 is the first tokenizer and runtime target.
 
-Inkling and Alchemical Rabbit need their own versions of both. The items,
-oracles, scoring and measurements are shared. The value words were curated to
-be single tokens for Qwen4. On other tokenizers some will be multi-token, and
-complete-answer scoring handles that unchanged.
+## Assay families
 
-The package runs on CPU only. **It never runs model inference and never
-executes model-generated code.** The only code it executes is code it rendered
-itself from its own IR, to check the oracles.
+| Family | Computation | Controlled contrast or mechanistic hook |
+| --- | --- | --- |
+| `list_state` | Membership and length after creates, appends, removes, aliases, and copies | **Aliasing versus copying:** changing `b = a` to `b = a.copy()` flips the answer |
+| `variable_tracing` | Digit-valued straight-line programs with reassignment and distractors | Full SSA dependency graph, including affected downstream variables and unaffected controls |
+| `kv_lookup` | Last-write dictionary lookup at controlled distance | Identity versus sparse QSA regimes, four-token block phase, similar keys, and overwritten values |
+| `induction` | Recover the successor from an earlier random word sequence | Positive control requiring context; random sequences block memorized n-gram shortcuts |
+| `bracket_closure` | Close the innermost open bracket | Positive control for stack computation, with completed groups and string-literal decoys |
 
-**Primary assays:**
+Each item has a program IR, an independent interpreter, an executable oracle, an explicit dependency graph, a closed candidate set, and a minimal pair whose controlled edit flips the answer. Named presets vary structure and difficulty without manually editing individual answers. Python and JavaScript renderings share the same underlying semantics.
 
-| family | computation | relational / mechanistic hook |
-|---|---|---|
-| `list_state` | list membership and length after creates, appends, removes, aliases and copies | **aliasing vs copying**: one statement, `b = a` vs `b = a.copy()`, flips the answer |
-| `variable_tracing` | digit-valued straight-line programs | the full SSA graph; for any assignment, every affected downstream variable and the unaffected controls |
-| `kv_lookup` | last-write dictionary lookup at a controlled distance | below vs above the QSA budget, 4-token block phase, similar distractor keys, overwritten values |
+## What has been verified
 
-**Positive controls:** `induction` and `bracket_closure`.
+The 15 reference development panels contain **4,432 items and 25,968 successful executable oracle checks with zero failures**. Every rendering was executed in CPython or Node and checked against its independent interpreter.
 
-**Details:** [docs/ASSAYS.md](docs/ASSAYS.md),
-[docs/MEASUREMENT.md](docs/MEASUREMENT.md),
-[docs/QSA_VERIFICATION.md](docs/QSA_VERIFICATION.md), and the handoff:
-[HANDOFF.md](HANDOFF.md).
+| Family | Panels | Items | Executable oracle checks |
+| --- | ---: | ---: | ---: |
+| `list_state` | 3 | 1,440 | 8,640 |
+| `variable_tracing` | 4 | 1,200 | 7,200 |
+| `kv_lookup` | 4 | 1,216 | 7,296 |
+| `induction` | 2 | 240 | 480 |
+| `bracket_closure` | 2 | 336 | 2,352 |
 
-## Requirements map
+The Hugging Face and pinned native llama.cpp tokenizers agreed on **27,904/27,904 prompt and candidate tokenizations** and all **248,320** piece byte strings. Raw completion and supported non-thinking chat had canonical answer boundaries throughout the reference panels. The historical chat cue makes word and Boolean answer boundaries non-canonical; digit answers are unaffected.
 
-| requirement | where |
-|---|---|
-| exact or independently implemented oracles | `families/*.interpret` (IR interpreters), plus `oracle_exec` running every rendering in CPython and Node |
-| explicit dependency graphs | `families/*.dependency`, stored on every item |
-| counterbalanced minimal pairs | every item has a pair partner with a flipped answer; factor cells are enumerated per level (`panel.balance`) |
-| programmatic difficulty | family parameters; named grids in `presets.py` |
-| fresh seeds, disjoint validation templates | `panel.fresh_salt` + `seeds/ledger.jsonl` (salt reuse refused); disjoint dev/validation pools (`templates.py`) |
-| exact tokenizer qualification of answer slots | `qualify.realize` (HF and pinned native llama.cpp vocabularies) |
-| unconditional mass vs conditional correctness | `scoring`: `accepted_mass` vs `p_correct_conditional` |
-| native complete-answer scoring | `scoring`: `p_complete = p_seq · (1 − p_extension)` over the candidate trie; adaptive reads (`ReadPlanner`) with exact mass bounds |
-| raw vs supported non-thinking chat vs historical cue | `channels.py`: `raw`, `chat_nothink`, `chat_cue_historical` |
-| 90% mass = measurement qualification; the rest are measurements | `scoring.answer_mass_gate`, `measures.py` |
-| QSA budget verified in the pinned runtime | `qsa.py`, [docs/QSA_VERIFICATION.md](docs/QSA_VERIFICATION.md) |
+Source verification of the pinned runtime also established the QSA selection geometry: attention is the identity through query rank 2,050 and becomes sparse at rank 2,051. Which pools are selected in the sparse regime remains an inference-time measurement.
 
-## Use
+[Full qualification table](qualification/dev/SUMMARY.md) · [Backend read costs](qualification/dev/COST.md) · [QSA verification](docs/QSA_VERIFICATION.md)
+
+## Install and test
+
+The assay core is pure Python and requires Python 3.12 or later. The development environment uses [`uv`](https://docs.astral.sh/uv/), pytest, and the Hugging Face `tokenizers` package. Node is needed for JavaScript executable-oracle checks; a C++ build toolchain is needed only for the optional native tokenizer.
 
 ```bash
-uv sync                                   # Python 3.13, tokenizers, pytest
-native/build.sh                           # optional: pinned llama.cpp vocab-only tokenizer (CPU)
-uv run pytest                             # 114 tests, ~35 s
+uv sync
+uv run pytest                         # 114 tests, approximately 35 s
+native/build.sh                       # optional pinned llama.cpp vocab-only tokenizer
+```
 
-uv run compassays generate list_state --split dev --preset aliasing --pairs 48 --name my-panel --out panels/scratch
+Tests marked `tokenizer` or `native` require the corresponding local tokenizer assets. The package itself performs no model inference and never executes model-generated code. The only programs it executes are renderings of its own checked IR.
+
+## Generate and qualify a panel
+
+```bash
+uv run compassays generate list_state --split dev --preset aliasing \
+  --pairs 48 --name my-panel --out panels/scratch
 uv run compassays verify panels/scratch/my-panel.items.jsonl
-uv run compassays qualify panels/scratch/my-panel.items.jsonl --tokenizer native --out R.jsonl --summary Q.json
-uv run compassays requests R.jsonl --out jobs.jsonl                    # backend input, adaptive round 1
-#   ... backend appends readings (compassays.scoring.reduce) to readings.jsonl, then repeat
-uv run compassays requests R.jsonl --readings readings.jsonl --out jobs.jsonl   # until "jobs": 0
-#   (or drive scoring.ReadPlanner in-process; --exhaustive reads every trie node at once)
+uv run compassays qualify panels/scratch/my-panel.items.jsonl \
+  --tokenizer native --out R.jsonl --summary Q.json
+```
+
+Generation derives deterministic seeds with SplitMix64 and SHA-256. A ledger refuses salt reuse, and development and validation surface pools are disjoint. `verify` checks the oracles; `qualify` records exact prompt IDs, candidate IDs, answer boundaries, role spans, and QSA geometry without silently dropping problematic items.
+
+`native/build.sh` supplies the pinned vocabulary-only tokenizer. The Hugging Face adapter is available through `tokenization.Tokenizer`; assay definitions, oracles, scoring, and measurements are backend-independent. Another model needs a tokenizer adapter and, when applicable, its own chat-channel definitions.
+
+## Measure a model
+
+A backend prefills the supplied prompt IDs and returns next-token logits at the answer position and, for multi-token answers, at selected continuation nodes. There is no sampling and no generated reasoning. The CLI supports offline request rounds:
+
+```bash
+uv run compassays requests R.jsonl --out jobs.jsonl
+# The backend appends compassays.scoring.reduce(...) readings to readings.jsonl.
+uv run compassays requests R.jsonl --readings readings.jsonl --out jobs.jsonl
+# Repeat until the command reports "jobs": 0.
 uv run compassays score --realizations R.jsonl --readings readings.jsonl \
-    --panel panels/scratch/my-panel.items.jsonl --out S.jsonl --report report.json
+  --panel panels/scratch/my-panel.items.jsonl --out S.jsonl --report report.json
 uv run compassays compare S_python.jsonl S_javascript.jsonl --key item
-uv run compassays align panels/scratch/kv.items.jsonl --out kv-phases.items.jsonl   # block-phase variants
-uv run compassays describe panels/scratch/my-panel.items.jsonl --index 0
 ```
 
-`scripts/make_reference_panels.sh` rebuilds the reference dev panels in
-`panels/dev/`, with verification and qualification summaries in
-`qualification/dev/`, notably `SUMMARY.md`. Validation panels are
-deliberately not pre-generated. Generate them with a fresh salt immediately
-before the run that uses them.
+For in-process backends, `scoring.ReadPlanner` supplies the same adaptive reads. `--exhaustive` reads every candidate-trie node instead.
 
-## Layout
+Scoring separates two questions:
 
+- **Accepted mass** is unconditional probability mass on complete, accepted answers. A condition is measurement-qualified only when mean accepted mass reaches **0.90 in every counterbalance cell**.
+- **Conditional correctness** is the share of accepted-answer mass assigned to the correct candidate. Accuracy in a condition that fails the mass gate is not interpreted as a computation measurement.
+
+Adaptive reads return bounds for unresolved candidates; the lower accepted-mass bound drives the gate. Correct-answer probability and greedy outcome remain exact. Difficulty curves, cross-language robustness, identifier renaming, channel effects, precision agreement, minimal-pair consistency, and QSA effects are reported as scientific measurements rather than hidden exclusion criteria.
+
+See [channels, scoring, and gates](docs/MEASUREMENT.md) and the [native backend handoff](HANDOFF.md).
+
+## Development and validation data
+
+`panels/dev/` contains the reference development items and manifests. Rebuild them with:
+
+```bash
+scripts/make_reference_panels.sh
 ```
+
+Validation panels are deliberately not pre-generated. Freeze the analysis on development data, then generate validation panels with fresh salts immediately before their run:
+
+```bash
+uv run compassays generate list_state --split validation --preset aliasing \
+  --pairs 48 --name validation-panel --out panels/validation
+```
+
+Useful inspection and control commands include:
+
+```bash
+uv run compassays describe panels/dev/list_state-qual-dev.items.jsonl --index 0
+uv run compassays align panels/dev/kv_lookup-budget-dev.items.jsonl \
+  --out kv-phases.items.jsonl
+```
+
+## Repository map
+
+```text
 src/compassays/
-  families/      list_state, variable_tracing, kv_lookup, induction, bracket_closure
-  rng.py         SplitMix64 + SHA-256 seed derivation (no Python `random`)
-  templates.py   disjoint dev/validation surface pools; Qwen4-curated words
-  render.py      shared rendering (comment, doctest, chat)
-  channels.py    raw / chat_nothink / chat_cue_historical prompt construction
-  tokenization.py HF tokenizer.json and native llama.cpp vocab-only tokenizers
-  qualify.py     exact slot qualification, QSA geometry, block-phase pads
-  qsa.py         verified QSA selection geometry
-  oracle_exec.py sandboxed CPython / Node execution of package-rendered programs
-  scoring.py     readings, complete-answer scoring, answer-mass gate
-  measures.py    non-gating scientific measurements
-  panel.py       panel building, ledger, manifests
-  presets.py     named difficulty grids
-  variants.py    identifier renaming (surface robustness)
-  cli.py         `compassays`
-native/          batch_tokenize.cpp (pinned llama.cpp, vocab_only), build.sh
-tests/           pytest suite (markers: tokenizer, native)
+  families/       five assay families, interpreters, and dependency graphs
+  rng.py          deterministic seed derivation
+  templates.py    disjoint development and validation surface pools
+  render.py       shared comment, doctest, and chat rendering
+  channels.py     raw, supported non-thinking chat, and historical cue channels
+  tokenization.py Hugging Face and native llama.cpp tokenizer adapters
+  qualify.py      answer-slot qualification and QSA geometry
+  qsa.py          verified QSA selection geometry
+  oracle_exec.py  sandboxed execution of package-rendered programs
+  scoring.py      readings, complete-answer scoring, and adaptive read bounds
+  measures.py     non-gating scientific measurements
+  panel.py        panel construction, manifests, and seed ledger
+  presets.py      named difficulty grids
+  variants.py     identifier-renaming controls
+  cli.py          compassays command-line interface
+native/           pinned vocab-only tokenizer source and build script
+panels/dev/       reference development panels and manifests
+qualification/dev/ oracle, tokenizer, and read-cost summaries
+tests/            pytest suite
 ```
+
+[Assay specifications](docs/ASSAYS.md) · [Measurement contract](docs/MEASUREMENT.md) · [QSA verification](docs/QSA_VERIFICATION.md) · [Native inference handoff](HANDOFF.md)
